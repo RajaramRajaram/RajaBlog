@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="static/css/styles.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Practice</title>
+  </head>
+  <body>
+    <header class="navbar">
+      <div class="navbar__brand">
+        <div class="navbar__logo">
+          <img src="static/logo.svg" alt="logo" width="50px" height="50px" />
+        </div>
+        RajaBlog
+      </div>
+      <ul class="navbar__navigation">
+        <li class="navbar__navigation-item">
+          <a href="#" class="navbar-link">Recent</a>
+        </li>
+        <li class="navbar__navigation-item">
+          <a href="#" class="navbar-link">Calendar</a>
+        </li>
+      </ul>
+    </header>
+    <main>
+      <section>
+        <h1>Add new post</h1>
+        <form method="POST" class="form">
+          <p class="form__input">
+            <!-- <label for="entry" class="form__label">Enter Content:</label> -->
+            <textarea
+              name="content"
+              id="entry"
+              class="form__textarea"
+              placeholder="Enter Your Thoughts"
+            ></textarea>
+          </p>
+          <button type="submit" class="form__button">Add entry</button>
+        </form>
+      </section>
+      <section>
+        <h1>Recent posts</h1>
+        {% for entry in entries %}
+        <article class="entry">
+          <div>
+            <h2 class="entry-title">{{entry[0] | truncate(15, true)}}</h2>
+            <time class="entry-date" datetime="{{entry[1]}}"
+              >*{{entry[2]}}</time
+            >
+          </div>
+          <p class="entry-content">{{entry[0]}}</p>
+        </article>
+        {% endfor %}
+      </section>
+    </main>
+    <footer class="footer">
+      <div class="footer__content">
+        <section class="left">
+          <a href="#" class="footer__item">Made by Rajaram...</a>
+          <a href="#" class="footer__item">See my other works</a>
+        </section>
+        <section class="right">
+          <div class="footer__column">
+            <a href="#" class="footer__item">Recent</a>
+            <a href="#" class="footer__item">Calendar</a>
+          </div>
+          <div class="footer__column">
+            <a href="#" class="footer__item">About </a>
+            <a href="#" class="footer__item">How this made...</a>
+          </div>
+        </section>
+      </div>
+    </footer>
+  </body>
+</html>
